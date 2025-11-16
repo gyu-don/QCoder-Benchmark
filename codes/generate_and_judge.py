@@ -112,7 +112,7 @@ def main():
 
     client = None
     llm = None
-    if "gpt-" in args.model or "o3" in args.model in args.model:
+    if ("gpt-" in args.model and "gpt-oss" not in args.model) or "o3" in args.model:
         print('Using OpenAI')
         print(args.model)
         client = OpenAI(api_key=api_key)
