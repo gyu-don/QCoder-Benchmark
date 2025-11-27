@@ -64,17 +64,15 @@ def check_code_exists(response_text, file_name, messages, payload, args, client,
         code_exists = extract_last_python_block_to_folder(response_text, file_name.replace(".txt", ".py"))
         if not code_exists:
             print("Code does not exist.")
-            payload["messages"].append({
-                "role": "system",
-                "content": ""
-            })
-            payload["messages"].append({
+            additional_message = {
                 "role": "user",
                 "content": f"Your answer doesn't include <'''python>~<'''>. Try again."
-            })
+            }
             if is_openai_api:
+                messages.append(additional_message)
                 response_text = call_openai_api(args.model, messages, client)
             else:
+                payload["messages"].append(additional_message)
                 response_data = requests.post("http://localhost:8800/v1", json=payload).text
                 data = json.loads(response_data)
                 print(data)
