@@ -115,8 +115,7 @@ def main():
     if "gpt-" in args.model or "o3" in args.model in args.model:
         print('Using OpenAI')
         print(args.model)
-        client = OpenAI(api_key=api_key)
-        base_url = api_base
+        client = OpenAI(base_url=api_base, api_key=api_key)
         is_openai_api = True
     else:
         llm = LLM(model=args.model, trust_remote_code=True, tensor_parallel_size=8)
